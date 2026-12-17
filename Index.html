@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>My Character World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui;background:linear-gradient(140deg,#a5eaff,#e9d5ff,#ffe0ec);color:#493b69;text-align:center}
+header{padding:15px;font-size:26px;font-weight:900}
+.subtitle{font-size:13px;margin-bottom:12px}
+.characters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px}
+.char{border:3px solid white;border-radius:17px;background:#ffffffaa;padding:9px 2px;font-size:12px;font-weight:bold;cursor:pointer}
+.char.active{border-color:#ff65a5;background:#fff}
+.char span{font-size:33px;display:block}
+.stage{margin:10px auto;background:linear-gradient(#b9eaff,#f9dfff);border:5px solid white;border-radius:30px;width:min(90%,390px);height:330px;position:relative;overflow:hidden;box-shadow:0 8px 20px #7774}
+#person{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:145px;filter:drop-shadow(0 8px 5px #5554);animation:bounce 2s infinite ease-in-out}
+@keyframes bounce{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-56%)}}
+#bg{position:absolute;inset:0;font-size:35px;display:flex;justify-content:space-around;align-items:end;padding-bottom:10px;opacity:.65}
+.panel{background:#ffffffc9;margin:12px;padding:14px;border-radius:20px}
+h3{margin:4px}
+.options{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:12px}
+.opt{border:2px solid white;border-radius:13px;background:#fff;padding:10px 13px;font-size:22px;min-width:48px;cursor:pointer}
+.opt:active,.btn:active{transform:scale(.94)}
+.btn{border:0;border-radius:15px;padding:12px 17px;margin:5px;background:#ff69a6;color:white;font-weight:bold;font-size:14px}
+.blue{background:#788bff}
+.green{background:#46bba0}
+#name{font-size:20px;font-weight:bold;margin:8px}
+footer{padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>🌈 My Character World</header>
+<div class="subtitle">Create your own cute character!</div>
+
+<div class="characters" id="characters">
+<div class="char active" onclick="choose(0,this)"><span>🕷️</span>Spider-Man</div>
+<div class="char" onclick="choose(1,this)"><span>🧜‍♀️</span>Mermaid</div>
+<div class="char" onclick="choose(2,this)"><span>🦸</span>Superman</div>
+<div class="char" onclick="choose(3,this)"><span>🦇</span>Batman</div>
+<div class="char" onclick="choose(4,this)"><span>🤖</span>Iron Man</div>
+<div class="char" onclick="choose(5,this)"><span>👸</span>Princess</div>
+<div class="char" onclick="choose(6,this)"><span>🧚</span>Fairy</div>
+<div class="char" onclick="choose(7,this)"><span>🦖</span>Dinosaur</div>
+</div>
+
+<div class="stage" id="stage">
+<div id="bg">🌳 🌸 🌳</div>
+<div id="person">🕷️</div>
+</div>
+<div id="name">Spider-Man</div>
+
+<div class="panel">
+<h3>👕 Choose Outfit</h3>
+<div class="options" id="outfits"></div>
+</div>
+
+<div class="panel">
+<h3>🎨 Choose Background</h3>
+<div class="options">
+<button class="opt" onclick="background('linear-gradient(#a5eaff,#fff)')">🌤️</button>
+<button class="opt" onclick="background('linear-gradient(#ffb6d9,#ffe9f4)')">🌸</button>
+<button class="opt" onclick="background('linear-gradient(#b9b0ff,#e7d5ff)')">💜</button>
+<button class="opt" onclick="background('linear-gradient(#9be7bc,#e5ffcf)')">🌳</button>
+<button class="opt" onclick="background('linear-gradient(#ffdb9e,#fff1c9)')">🌅</button>
+</div>
+</div>
+
+<div class="panel">
+<h3>✨ Accessories</h3>
+<div class="options">
+<button class="opt" onclick="accessory('👑')">👑</button>
+<button class="opt" onclick="accessory('🕶️')">🕶️</button>
+<button class="opt" onclick="accessory('🎀')">🎀</button>
+<button class="opt" onclick="accessory('🪽')">🪽</button>
+<button class="opt" onclick="accessory('⭐')">⭐</button>
+<button class="opt" onclick="accessory('')">❌</button>
+</div>
+</div>
+
+<button class="btn" onclick="randomize()">🎲 Random Character</button>
+<button class="btn blue" onclick="dance()">💃 Dance!</button>
+<button class="btn green" onclick="save()">📸 Save Picture</button>
+
+<footer>Made with ❤️ for little creators</footer>
+
+<script>
+const data=[
+{name:'Spider-Man',emoji:'🕷️',out:['🕷️','🦸','🔴','🔵','🕸️']},
+{name:'Mermaid',emoji:'🧜‍♀️',out:['🧜‍♀️','🧜‍♂️','🐚','🪸','🐬']},
+{name:'Superman',emoji:'🦸',out:['🦸','🦸‍♂️','🔵','🔴','⭐']},
+{name:'Batman',emoji:'🦇',out:['🦇','🦸','🖤','🌙','🦇']},
+{name:'Iron Man',emoji:'🤖',out:['🤖','🦾','🔴','🟡','⚡']},
+{name:'Princess',emoji:'👸',out:['👸','👑','💗','💜','🌸']},
+{name:'Fairy',emoji:'🧚',out:['🧚','🧚‍♀️','🪽','✨','🌷']},
+{name:'Dinosaur',emoji:'🦖',out:['🦖','🦕','🐲','🌿','🥚']}
+];
+let current=0,extra='',outfit='';
+function choose(i,el){
+current=i;extra='';outfit='';
+document.querySelectorAll('.char').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
+render();
+}
+function render(){
+document.getElementById('name').textContent=data[current].name;
+document.getElementById('person').textContent=outfit||data[current].emoji;
+document.getElementById('person').dataset.extra=extra;
+document.getElementById('outfits').innerHTML=data[current].out.map(x=>`<button class="opt" onclick="changeOut('${x}')">${x}</button>`).join('');
+}
+function changeOut(x){
+outfit=x;
+document.getElementById('person').textContent=x;
+sound();
+}
+function accessory(x){
+extra=x;
+document.getElementById('person').textContent=(outfit||data[current].emoji)+x;
+sound();
+}
+function background(x){document.getElementById('stage').style.background=x;sound()}
+function randomize(){
+choose(Math.floor(Math.random()*8),document.querySelectorAll('.char')[Math.floor(Math.random()*8)]);
+}
+function dance(){
+let p=document.getElementById('person');
+p.style.animation='none';
+void p.offsetWidth;
+p.style.animation='dance .5s ease-in-out 4';
+sound();
+}
+const style=document.createElement('style');
+style.textContent='@keyframes dance{0%,100%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-60%) rotate(-20deg)}75%{transform:translate(-50%,-60%) rotate(20deg)}}';
+document.head.appendChild(style);
+function sound(){
+try{
+let c=new (window.AudioContext||window.webkitAudioContext)();
+let o=c.createOscillator(),g=c.createGain();
+o.connect(g);g.connect(c.destination);
+o.frequency.value=600;
+g.gain.value=.07;
+o.start();o.stop(c.currentTime+.12);
+}catch(e){}
+}
+function save(){
+let stage=document.getElementById('stage');
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#a5eaff"/><stop offset="1" stop-color="#f9dfff"/></linearGradient></defs><rect width="600" height="600" rx="40" fill="url(#g)"/><text x="300" y="300" text-anchor="middle" font-size="180">${outfit||data[current].emoji}${extra}</text><text x="300" y="520" text-anchor="middle" font-size="40" fill="#493b69">${data[current].name}</text></svg>`;
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+a.download=data[current].name+'.svg';
+a.click();
+sound();
+}
+render();
+</script>
+</body>
+</html>
